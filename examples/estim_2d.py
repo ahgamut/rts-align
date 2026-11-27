@@ -294,6 +294,8 @@ class AlignCalc(Base2DEstimator):
             self.delta = 0
 
     def _call_impl(self, q_pts, k_pts, *args, **kwargs):
+        start = time.monotonic()
+        timer = lambda frac, stage: time.monotonic() - start > 1200
         tm = dict(start = time.time())
         sol = aligncalc.match_points(
             q_pts,
@@ -304,6 +306,7 @@ class AlignCalc(Base2DEstimator):
             workers=0,
             epsilon=self.epsilon,
             anchor_tol=self.delta,
+            progress=timer,
         )
         tm["end"] = time.time()
         qc, kc = sol[0].left_points, sol[0].right_points
