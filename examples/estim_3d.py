@@ -190,14 +190,28 @@ class TEASER(Base3DEstimator):
         super().__init__()
         self.noise_range = noise_range
 
-    def _call_impl(self, q_pts, k_pts, *args, **kwargs):
+    def _call_impl(self, q_pts0, k_pts0, *args, **kwargs):
+        noshuf = "noshuf" in self.__estim_name__
+        scale = kwargs.get("scale", None)
+        if noshuf:
+            k_pts = k_pts0
+            q_pts = q_pts0
+        else:
+            k_pts = np.repeat(k_pts0, len(q_pts0), axis=0)
+            q_pts = np.tile(q_pts0, (len(k_pts0), 1))
+            jitter = np.ptp(k_pts, axis=0).max()
+            k_pts = k_pts + jitter * 1e-5 * np.random.normal(0, 1, k_pts.shape)
+
         dst = q_pts.T
         src = k_pts.T
+
+        if scale is not None:
+            dst = dst / scale
 
         solver_params = teaserpp_python.RobustRegistrationSolver.Params()
         solver_params.cbar2 = 1
         solver_params.noise_bound = 5 * self.noise_range
-        solver_params.estimate_scaling = True
+        solver_params.estimate_scaling = scale is None
         solver_params.rotation_estimation_algorithm = (
             teaserpp_python.RobustRegistrationSolver.ROTATION_ESTIMATION_ALGORITHM.GNC_TLS
         )
@@ -220,7 +234,7 @@ class TEASER(Base3DEstimator):
 
         e = self.__estim_name__
         sol = dict()
-        sol[f"{e}_zoom"] = solution.scale
+        sol[f"{e}_zoom"] = scale if scale is not None else solution.scale
         sol[f"{e}_roll"] = roll
         sol[f"{e}_pitch"] = pitch
         sol[f"{e}_yaw"] = yaw
@@ -233,6 +247,8 @@ class TEASER(Base3DEstimator):
 class TEASER_NoShuf(TEASER):
     __estim_name__ = "teaser-noshuf"
 
+class TEASER_Scaled(TEASER):
+    __estim_name__ = "teaser-scaled"
 
 class CLIPPER(Base3DEstimator):
     __estim_name__ = "clipperp"

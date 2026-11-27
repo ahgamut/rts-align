@@ -11,6 +11,7 @@ from estim_2d import (
     GoICPScaled,
     TEASER,
     TEASER_NoShuf,
+    TEASER_Scaled,
     CLIPPER,
     RTS,
     RTSHeuristic,
@@ -49,6 +50,7 @@ def make_estims(d):
         GoICPScaled(outlier_frac=outlier_frac),
         TEASER(noise_range=d.noise_add),
         TEASER_NoShuf(noise_range=d.noise_add),
+        TEASER_Scaled(noise_range=d.noise_add),
         CLIPPER(delta=d.delta, epsilon=d.epsilon),
         RTS(delta=d.delta, epsilon=d.epsilon),
         RTSHeuristic(delta=d.delta, epsilon=d.epsilon),
@@ -92,6 +94,7 @@ def attempt(num_K, estims, num_extra=0, noise_range=1, delta=0.1, epsilon=0.1):
     sol_rts2 = estims["rts-heuristic"](q_pts, k_pts)
     sol_clipperp = estims["clipperp"](q_pts, k_pts, delta, epsilon)
     sol_teaser1 = estims["teaser"](q_pts, k_pts, noise_range=noise_range)
+    sol_teaser3 = estims["teaser-scaled"](q_pts, k_pts, noise_range=noise_range, scale=zoom)
     sol_goicp1 = estims["goicp"](q_pts, k_pts)
     sol_goicp2 = estims["goicp-scaled"](q_pts, k_pts, scale=zoom)
 
@@ -112,6 +115,7 @@ def attempt(num_K, estims, num_extra=0, noise_range=1, delta=0.1, epsilon=0.1):
     res.update(sol_rts2)
     res.update(sol_teaser1)
     res.update(sol_teaser2)
+    res.update(sol_teaser3)
     res.update(sol_goicp1)
     res.update(sol_goicp2)
     print(res, file=sys.stderr)
