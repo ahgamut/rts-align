@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import time
 
-from estim_2d import RTS, RTSHeuristic, CLIPPER
+from estim_2d import RTS, CliqueMatch, CLIPPER
 
 
 def generate_points(n, md=10):
@@ -39,7 +39,7 @@ def make_estims(d):
     estim_objs = [
         CLIPPER(delta=d.delta, epsilon=d.epsilon),
         RTS(delta=d.delta, epsilon=d.epsilon),
-        RTSHeuristic(delta=d.delta, epsilon=d.epsilon),
+        CliqueMatch(delta=d.delta, epsilon=d.epsilon),
     ]
 
     for e in estim_objs:
@@ -74,7 +74,7 @@ def attempt(num_K, estims, num_extra=0, noise_range=1, delta=0.1, epsilon=0.1):
 
     # mappings that don't require correspondence
     sol_rts1 = estims["rts"](q_pts, k_pts, delta, epsilon)
-    sol_rts2 = estims["rts-heuristic"](q_pts, k_pts, delta, epsilon)
+    sol_rts2 = estims["cliquematch"](q_pts, k_pts, delta, epsilon)
     sol_clipperp = estims["clipperp"](q_pts, k_pts, delta, epsilon)
 
     # add entries

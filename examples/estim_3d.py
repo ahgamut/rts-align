@@ -353,8 +353,8 @@ class RTS(Base3DEstimator):
         sol[f"{e}_time-graph"] = float(tm["end"] - tm["start"])
         return sol
 
-class RTSHeuristic(Base3DEstimator):
-    __estim_name__ = "rts-heuristic"
+class CliqueMatch(Base3DEstimator):
+    __estim_name__ = "cliquematch"
 
     def __init__(self, delta, epsilon):
         super().__init__(params=["time-clq", "time-graph"])

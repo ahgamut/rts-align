@@ -11,7 +11,7 @@ from scipy.stats import special_ortho_group
 from sklearn.metrics import pairwise_distances
 
 ##
-from estim_nd import RTS, RTSHeuristic, CLIPPER
+from estim_nd import RTS, CliqueMatch, CLIPPER
 
 
 def generate_points(n, k, md=10):
@@ -44,7 +44,7 @@ def make_estims(d):
     estim_objs = [
         CLIPPER(delta=d.delta, epsilon=d.epsilon),
         RTS(delta=d.delta, epsilon=d.epsilon),
-        RTSHeuristic(delta=d.delta, epsilon=d.epsilon),
+        CliqueMatch(delta=d.delta, epsilon=d.epsilon),
     ]
 
     for e in estim_objs:
@@ -87,7 +87,7 @@ def attempt(
 
     # mappings that don't require correspondence
     sol_rts1 = estims["rts"](q_pts, k_pts, delta, epsilon)
-    sol_rts2 = estims["rts-heuristic"](q_pts, k_pts, delta, epsilon)
+    sol_rts2 = estims["cliquematch"](q_pts, k_pts, delta, epsilon)
     sol_clipperp = estims["clipperp"](q_pts, k_pts, delta, epsilon)
 
     # add entries

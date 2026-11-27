@@ -14,7 +14,7 @@ from estim_2d import (
     TEASER_Scaled,
     CLIPPER,
     RTS,
-    RTSHeuristic,
+    CliqueMatch,
 )
 
 
@@ -53,7 +53,7 @@ def make_estims(d):
         TEASER_Scaled(noise_range=d.noise_add),
         CLIPPER(delta=d.delta, epsilon=d.epsilon),
         RTS(delta=d.delta, epsilon=d.epsilon),
-        RTSHeuristic(delta=d.delta, epsilon=d.epsilon),
+        CliqueMatch(delta=d.delta, epsilon=d.epsilon),
     ]
 
     for e in estim_objs:
@@ -91,7 +91,7 @@ def attempt(num_K, estims, num_extra=0, noise_range=1, delta=0.1, epsilon=0.1):
 
     # mappings that don't require correspondence
     sol_rts1 = estims["rts"](q_pts, k_pts)
-    sol_rts2 = estims["rts-heuristic"](q_pts, k_pts)
+    sol_rts2 = estims["cliquematch"](q_pts, k_pts)
     sol_clipperp = estims["clipperp"](q_pts, k_pts, delta, epsilon)
     sol_teaser1 = estims["teaser"](q_pts, k_pts, noise_range=noise_range)
     sol_teaser3 = estims["teaser-scaled"](q_pts, k_pts, noise_range=noise_range, scale=zoom)

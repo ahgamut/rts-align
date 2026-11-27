@@ -282,7 +282,7 @@ class CLIPPER(Base2DEstimator):
 
 
 class RTS(Base2DEstimator):
-    __estim_name__ = "rts"
+    __estim_name__ = "aligncalc"
 
     def __init__(self, delta, epsilon):
         super().__init__(params=["time-graph"])
@@ -320,8 +320,8 @@ class RTS(Base2DEstimator):
         return sol
 
 
-class RTSHeuristic(Base2DEstimator):
-    __estim_name__ = "rts-heuristic"
+class CliqueMatch(Base2DEstimator):
+    __estim_name__ = "cliquematch"
 
     def __init__(self, delta, epsilon):
         super().__init__(params=["time-clq", "time-graph"])

@@ -169,8 +169,8 @@ class RTS(BaseNDEstimator):
         return sol
 
 
-class RTSHeuristic(BaseNDEstimator):
-    __estim_name__ = "rts-heuristic"
+class CliqueMatch(BaseNDEstimator):
+    __estim_name__ = "cliquematch"
 
     def __init__(self, delta, epsilon):
         super().__init__(params=["time-clq", "time-graph"])
