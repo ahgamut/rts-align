@@ -13,7 +13,8 @@ from estim_3d import (
     TEASER_NoShuf,
     TEASER_Scaled,
     CLIPPER,
-    RTS,
+    AlignCalc,
+    AlignCalcNoAnchor,
     CliqueMatch,
 )
 
@@ -83,7 +84,8 @@ def make_estims(d):
         TEASER_NoShuf(noise_range=d.noise_add),
         TEASER_Scaled(noise_range=d.noise_add),
         CLIPPER(delta=d.delta, epsilon=d.epsilon),
-        RTS(delta=d.delta, epsilon=d.epsilon),
+        AlignCalc(delta=d.delta, epsilon=d.epsilon),
+        AlignCalcNoAnchor(delta=d.delta, epsilon=d.epsilon),
         CliqueMatch(delta=d.delta, epsilon=d.epsilon),
     ]
 
@@ -122,8 +124,9 @@ def attempt(num_K, estims, num_extra=0, noise_range=1, delta=0.1, epsilon=0.1):
     np.random.shuffle(k_pts)
 
     # mappings that don't require correspondence
-    sol_rts1 = estims["rts"](q_pts, k_pts)
-    sol_rts2 = estims["cliquematch"](q_pts, k_pts)
+    sol_rts1 = estims["aligncalc"](q_pts, k_pts)
+    sol_rts2 = estims["aligncalc-noanchor"](q_pts, k_pts)
+    sol_clqm = estims["cliquematch"](q_pts, k_pts)
     sol_clipperp = estims["clipperp"](q_pts, k_pts, delta, epsilon)
     sol_teaser1 = estims["teaser"](q_pts, k_pts, noise_range=noise_range)
     sol_teaser3 = estims["teaser-scaled"](q_pts, k_pts, noise_range=noise_range, scale=zoom)
@@ -148,6 +151,7 @@ def attempt(num_K, estims, num_extra=0, noise_range=1, delta=0.1, epsilon=0.1):
     res.update(sol_clipperp)
     res.update(sol_rts1)
     res.update(sol_rts2)
+    res.update(sol_clqm)
     res.update(sol_teaser1)
     res.update(sol_teaser2)
     res.update(sol_teaser3)

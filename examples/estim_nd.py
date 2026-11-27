@@ -129,14 +129,16 @@ class CLIPPER(BaseNDEstimator):
         return sol
 
 
-class RTS(BaseNDEstimator):
-    __estim_name__ = "rts"
+class AlignCalc(BaseNDEstimator):
+    __estim_name__ = "aligncalc"
 
     def __init__(self, delta, epsilon):
         super().__init__(params=["time-graph"])
         self.delta = delta
         self.epsilon = epsilon
         self.use_heuristic = False
+        if "noanchor" in self.__estim_name__:
+            self.delta = 0
 
     def _call_impl(self, q_pts, k_pts, *args, **kwargs):
         tm = dict(start = time.time())
@@ -167,6 +169,11 @@ class RTS(BaseNDEstimator):
         sol[f"{e}_translation"] = transl_est.tolist()
         sol[f"{e}_time-graph"] = float(tm["end"] - tm["start"])
         return sol
+
+
+class AlignCalcNoAnchor(AlignCalc):
+    __estim_name__ = "aligncalc-noanchor"
+
 
 
 class CliqueMatch(BaseNDEstimator):

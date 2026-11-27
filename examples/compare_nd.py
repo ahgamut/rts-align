@@ -11,7 +11,7 @@ from scipy.stats import special_ortho_group
 from sklearn.metrics import pairwise_distances
 
 ##
-from estim_nd import RTS, CliqueMatch, CLIPPER
+from estim_nd import AlignCalc, AlignCalcNoAnchor, CliqueMatch, CLIPPER
 
 
 def generate_points(n, k, md=10):
@@ -43,7 +43,8 @@ def make_estims(d):
 
     estim_objs = [
         CLIPPER(delta=d.delta, epsilon=d.epsilon),
-        RTS(delta=d.delta, epsilon=d.epsilon),
+        AlignCalc(delta=d.delta, epsilon=d.epsilon),
+        AlignCalcNoAnchor(delta=d.delta, epsilon=d.epsilon),
         CliqueMatch(delta=d.delta, epsilon=d.epsilon),
     ]
 
@@ -86,8 +87,9 @@ def attempt(
     np.random.shuffle(k_pts)
 
     # mappings that don't require correspondence
-    sol_rts1 = estims["rts"](q_pts, k_pts, delta, epsilon)
-    sol_rts2 = estims["cliquematch"](q_pts, k_pts, delta, epsilon)
+    sol_rts1 = estims["aligncalc"](q_pts, k_pts, delta, epsilon)
+    sol_rts2 = estims["aligncalc-noanchor"](q_pts, k_pts, delta, epsilon)
+    sol_clqm = estims["cliquematch"](q_pts, k_pts, delta, epsilon)
     sol_clipperp = estims["clipperp"](q_pts, k_pts, delta, epsilon)
 
     # add entries
@@ -104,7 +106,7 @@ def attempt(
 
     res.update(sol_clipperp)
     res.update(sol_rts1)
-    res.update(sol_rts2)
+    res.update(sol_clqm)
     print(res, file=sys.stderr)
     return res
 
