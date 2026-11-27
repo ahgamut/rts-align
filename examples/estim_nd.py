@@ -74,7 +74,7 @@ class CLIPPER(BaseNDEstimator):
     __estim_name__ = "clipperp"
 
     def __init__(self, delta, epsilon, min_ratio=0.1, max_ratio=10.0):
-        super().__init__(params=["time-clq", "time-graph"])
+        super().__init__(params=["time-clq", "time-graph", "clq-size"])
         self.delta = delta * np.pi / 180
         self.epsilon = epsilon
         self.min_ratio = min_ratio
@@ -126,6 +126,7 @@ class CLIPPER(BaseNDEstimator):
         sol[f"{e}_translation"] = transl_est.tolist()
         sol[f"{e}_time-clq"] = float(tm["end"] - tm["mid"])
         sol[f"{e}_time-graph"] = float(tm["mid"] - tm["start"])
+        sol[f"{e}_clq-size"] = len(qc)
         return sol
 
 
@@ -133,7 +134,7 @@ class AlignCalc(BaseNDEstimator):
     __estim_name__ = "aligncalc"
 
     def __init__(self, delta, epsilon):
-        super().__init__(params=["time-graph"])
+        super().__init__(params=["time-graph", "clq-size"])
         self.delta = delta
         self.epsilon = epsilon
         self.use_heuristic = False
@@ -168,6 +169,7 @@ class AlignCalc(BaseNDEstimator):
         sol[f"{e}_rotation"] = rotmat.tolist()
         sol[f"{e}_translation"] = transl_est.tolist()
         sol[f"{e}_time-graph"] = float(tm["end"] - tm["start"])
+        sol[f"{e}_clq-size"] = len(qc)
         return sol
 
 
@@ -180,7 +182,7 @@ class CliqueMatch(BaseNDEstimator):
     __estim_name__ = "cliquematch"
 
     def __init__(self, delta, epsilon):
-        super().__init__(params=["time-clq", "time-graph"])
+        super().__init__(params=["time-clq", "time-graph", "clq-size"])
         self.delta = delta * np.pi / 180
         self.epsilon = epsilon
         self.use_heuristic = True
@@ -210,4 +212,5 @@ class CliqueMatch(BaseNDEstimator):
         sol[f"{e}_translation"] = transl_est.tolist()
         sol[f"{e}_time-clq"] = float(tm["end"] - tm["mid"])
         sol[f"{e}_time-graph"] = float(tm["mid"] - tm["start"])
+        sol[f"{e}_clq-size"] = len(qc)
         return sol
