@@ -287,7 +287,7 @@ class AlignCalc(Base2DEstimator):
 
     def __init__(self, delta, epsilon):
         super().__init__(params=["time-graph", "clq-size"])
-        self.delta = delta
+        self.delta = 0.01
         self.epsilon = epsilon
         self.use_heuristic = False
         if "noanchor" in self.__estim_name__:
