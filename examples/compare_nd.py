@@ -106,6 +106,7 @@ def attempt(
 
     res.update(sol_clipperp)
     res.update(sol_rts1)
+    res.update(sol_rts2)
     res.update(sol_clqm)
     print(res, file=sys.stderr)
     return res

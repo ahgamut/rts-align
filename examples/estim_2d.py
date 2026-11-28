@@ -254,7 +254,7 @@ class CLIPPER(Base2DEstimator):
 
         adjmat = np.int32(adjmat != 0)
         adjmat = adjmat | adjmat.T
-        np.fill_diagonal(adjmat, 0)
+        # np.fill_diagonal(adjmat, 0)
         clique_size, clique, certificate = clipperpluspy.clipperplus_clique(adjmat)
 
         # timer
