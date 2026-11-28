@@ -186,6 +186,7 @@ class TEASER(Base2DEstimator):
         solver_params = teaserpp_python.RobustRegistrationSolver.Params()
         solver_params.cbar2 = 1
         solver_params.noise_bound = 5 * self.noise_range
+        solver_params.max_clique_time_limit = 300
         solver_params.estimate_scaling = scale is None
         solver_params.rotation_estimation_algorithm = (
             teaserpp_python.RobustRegistrationSolver.ROTATION_ESTIMATION_ALGORITHM.GNC_TLS
@@ -295,7 +296,7 @@ class AlignCalc(Base2DEstimator):
 
     def _call_impl(self, q_pts, k_pts, *args, **kwargs):
         start = time.monotonic()
-        timer = lambda frac, stage: time.monotonic() - start > 1200
+        timer = lambda frac, stage: time.monotonic() - start > 300
         tm = dict(start = time.time())
         sol = aligncalc.match_points(
             q_pts,
