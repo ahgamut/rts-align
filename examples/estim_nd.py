@@ -75,8 +75,8 @@ class CLIPPER(BaseNDEstimator):
 
     def __init__(self, delta, epsilon, min_ratio=0.1, max_ratio=10.0):
         super().__init__(params=["time-clq", "time-graph", "clq-size"])
-        self.delta = delta * np.pi / 180
-        self.epsilon = epsilon
+        self.delta = 0.05 * np.pi / 180
+        self.epsilon = 0.1
         self.min_ratio = min_ratio
         self.max_ratio = max_ratio
 
@@ -186,8 +186,8 @@ class CliqueMatch(BaseNDEstimator):
 
     def __init__(self, delta, epsilon):
         super().__init__(params=["time-clq", "time-graph", "clq-size"])
-        self.delta = delta * np.pi / 180
-        self.epsilon = epsilon
+        self.delta = 0.05 * np.pi / 180
+        self.epsilon = 0.1
         self.use_heuristic = True
 
     def _call_impl(self, q_pts, k_pts, *args, **kwargs):
