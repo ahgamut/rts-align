@@ -143,7 +143,7 @@ class AlignCalc(BaseNDEstimator):
 
     def _call_impl(self, q_pts, k_pts, *args, **kwargs):
         start = time.monotonic()
-        timer = lambda frac, stage: time.monotonic() - start > 1200
+        timer = lambda frac, stage: time.monotonic() - start > 120
         tm = dict(start = time.time())
         sol = aligncalc.match_points(
             q_pts,
